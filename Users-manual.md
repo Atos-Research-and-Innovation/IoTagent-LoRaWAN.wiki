@@ -228,9 +228,3 @@ config.iota = {
 
 module.exports = config;
 ```
-
-# Supported data models
-
-## CayenneLpp
-
-## CBOR
