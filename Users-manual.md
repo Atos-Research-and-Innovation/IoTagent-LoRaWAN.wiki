@@ -99,6 +99,12 @@ EOF
 
 The IoTa will automatically subscribe to new observation notifications from the device. Whenever a new update is received, it will be translated to NGSI and forwarded to the Orion Context Broker.
 
+You can query the corresponding entity in the Context Broker with:
+
+```
+curl localhost:1026/v2/entities/LORA-N-003 -s -S -H 'Accept: application/json' --header 'fiware-service: smartgondor' --header 'fiware-servicepath: /gardens' | python -mjson.tool
+```
+
 ## Configuration provisioning
 
 If a group of devices reports the same observations (i.e., smart meters for a neighborhood or building), the *configuration API* can be used to pre-provision all of them with a single request.**With this approach, all the devices sharing the same configuration must be registered under the same Application Server.**
