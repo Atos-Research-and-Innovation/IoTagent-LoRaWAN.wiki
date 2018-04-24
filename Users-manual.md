@@ -1,4 +1,4 @@
-# Supported LoRaWAN stacks / technologies
+# Supported LoRaWAN stacks/technologies
 
 ## The Things Network (TTN)
 1. Register your LoRaWAN gateways following https://www.thethingsnetwork.org/docs/gateways/registration.html.
@@ -13,12 +13,6 @@
     - Host (step 3)
     - Username: It is the Application ID.
     - Password (step 3)
-
-# Supported data models
-
-## CayenneLpp
-
-## CBOR
 
 # API Walkthrough
 
@@ -234,3 +228,9 @@ config.iota = {
 
 module.exports = config;
 ```
+
+# Supported data models
+
+## CayenneLpp
+
+## CBOR
