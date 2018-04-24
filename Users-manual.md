@@ -26,16 +26,16 @@
 
 This section of the *Users Manual* provides examples of how to use the IoTA API to provision LoRaWAN devices using three different mechanisms.
 
-## Device provisioning
-
-This option allows provisioning a specific device, describing its attributes and LoRaWAN information. **Thus, using a single Application Server, we can provision devices reporting different types of measurements.**
-
-The example below contains the request to provision a device which provides four different observations or attributes:
+All of them use a relatively simple device or node reporting the following measurements or observations:
 - The barometric pressure
 - The relative humidity
 - The temperature
 - A generic digital input
 - A generic digital output
+
+## Device provisioning
+
+This option allows provisioning a specific device, describing its attributes and LoRaWAN information. **Thus, using a single Application Server, we can provision devices reporting different types of measurements.**
 
 ```
 curl localhost:4061/iot/devices -s -S --header 'Content-Type: application/json' --header 'Accept: application/json' --header 'fiware-service: smartgondor' --header 'fiware-servicepath: /gardens' -d @- <<EOF
@@ -100,4 +100,63 @@ EOF
 The IoTa will automatically subscribe to new observation notifications from the device. Whenever a new update is received, it will be translated to NGSI and forwarded to the Orion Context Broker.
 
 ## Configuration provisioning
+
+If a group of devices reports the same observations (i.e., smart meters for a neighborhood or building), the *configuration API* can be used to pre-provision all of them with a single request.**With this approach, all the devices sharing the same configuration must be registered under the same Application Server.**
+
+```
+curl localhost:4061/iot/services -s -S --header 'Content-Type: application/json' --header 'Accept: application/json' --header 'fiware-service: smartgondor' --header 'fiware-servicepath: /gardens' -d @- <<EOF
+{
+	"services": [
+   {
+    "entity_type": "LoraDeviceGroup",
+    "apikey": "",
+    "resource": "4569343567897875",        
+    "attributes": [
+      {
+        "object_id": "bp0",
+        "name": "barometric_pressure_0",
+        "type": "Number"
+      },
+      {
+        "object_id": "di3",
+        "name": "digital_in_3",
+        "type": "Number"
+      },
+      {
+        "object_id": "do4",
+        "name": "digital_out_4",
+        "type": "Number"
+      },  
+      {
+        "object_id": "rh2",
+        "name": "relative_humidity_2",
+        "type": "Number"
+      }, 
+      {
+        "object_id": "t1",
+        "name": "temperature_1",
+        "type": "Number"
+      }       
+    ],
+    "internal_attributes": {
+        "lorawan": {
+          "application_server": {
+            "host": "eu.thethings.network",",
+            "username": "ari_ioe_app_demo1",
+            "password": "pwd1",
+            "provider": "TTN"
+          },
+          "app_eui": "4569343567897875",
+          "application_id": "ari_ioe_app_demo1",
+          "application_key": "444B8EF16415B5F6ED777EAFE695C49",
+          "data_model": "cayennelpp"
+    }
+  }
+]
+}
+EOF
+```
+
+As it can be seen, the **resource** property of the payload must match the App EUI.
+
 ## Static configuration
