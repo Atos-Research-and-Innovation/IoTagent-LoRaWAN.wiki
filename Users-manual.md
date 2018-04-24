@@ -84,7 +84,8 @@ curl localhost:4061/iot/devices -s -S --header 'Content-Type: application/json' 
           "dev_eui": "1119343755556A14",
           "app_eui": "4569343567897875",
           "application_id": "ari_ioe_app_demo1",
-          "application_key": "444B8EF16415B5F6ED777EAFE695C49"
+          "application_key": "444B8EF16415B5F6ED777EAFE695C49",
+          "data_model": "cayennelpp"
         }
       }
     }
@@ -92,6 +93,11 @@ curl localhost:4061/iot/devices -s -S --header 'Content-Type: application/json' 
 }
 EOF
 ```
+
+- provider: Identifies the LoRaWAN stack. **Current possible value is TTN.**
+- data_model: Identifies the data model used by the device to report new observations. **Current possible values are cayennelpp and cbor.**
+
+The IoTa will automatically subscribe to new observation notifications from the device. Whenever a new update is received, it will be translated to NGSI and forwarded to the Orion Context Broker.
 
 ## Configuration provisioning
 ## Static configuration
