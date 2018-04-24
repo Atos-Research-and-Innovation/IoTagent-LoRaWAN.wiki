@@ -165,4 +165,6 @@ EOF
 
 As it can be seen, the **resource** property of the payload must match the App EUI.
 
+In this case, the IoTA will subscribe to any observation coming from the LoRaWAN application server. Whenever a new update arrives, it will create the corresponding device internally and also in the Context Broker using the pre-provisioned configuration. Finally, it will forward appropriate context update requests to the Context Broker to update the attributes' values.
+
 ## Static configuration
