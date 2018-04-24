@@ -10,9 +10,9 @@
 - Device EUI (step 3)
 - App EUI (step 3)
 - Application server information
- - Host (step 3)
- - Username: It is the Application ID.
- - Password (step 3)
+  - Host (step 3)
+  - Username: It is the Application ID.
+  - Password (step 3)
 
 # Supported data models
 
