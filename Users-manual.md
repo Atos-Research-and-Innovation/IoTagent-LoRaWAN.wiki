@@ -1,4 +1,4 @@
-# Supported stacks
+# Supported LoRaWAN stacks / technologies
 
 ## The Things Network (TTN)
 1. Register your LoRaWAN gateways following https://www.thethingsnetwork.org/docs/gateways/registration.html.
@@ -19,8 +19,6 @@
 ## CayenneLpp
 
 ## CBOR
-
-# Configuration
 
 # API Walkthrough
 
@@ -168,3 +166,5 @@ As it can be seen, the **resource** property of the payload must match the App E
 In this case, the IoTA will subscribe to any observation coming from the LoRaWAN application server. Whenever a new update arrives, it will create the corresponding device internally and also in the Context Broker using the pre-provisioned configuration. Finally, it will forward appropriate context update requests to the Context Broker to update the attributes' values.
 
 ## Static configuration
+
+Finally, it is also possible to provide a static configuration for the IoTa. As it happens with the previous alternative, this approach is useful for groups of devices which report the same observations. Again, ** all the devices sharing the same *Type* must be registered under the same Application Server.**
