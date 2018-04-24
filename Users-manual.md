@@ -168,3 +168,69 @@ In this case, the IoTA will subscribe to any observation coming from the LoRaWAN
 ## Static configuration
 
 Finally, it is also possible to provide a static configuration for the IoTa. As it happens with the previous alternative, this approach is useful for groups of devices which report the same observations. Again, **all the devices sharing the same _Type_ must be registered under the same Application Server.**
+
+```
+var config = {};
+
+config.iota = {
+    timestamp: false,
+    logLevel: 'DEBUG',
+    contextBroker: {
+        host: 'localhost',
+        port: '1026',
+        ngsiVersion: 'v2'
+    },
+    server: {
+        port: 4041
+    },
+    service: 'howtoService',
+    subservice: '/howto',
+    providerUrl: 'http://localhost:4061',
+    deviceRegistrationDuration: 'P1M',
+    defaultType: 'Thing',
+    defaultResource: '/iot/d',
+    deviceRegistry: {
+        type: 'mongodb'
+    },
+    mongodb: {
+        host: 'localhost',
+        port: '27017',
+        db: 'iotagentLoraTest'
+    },
+    types: {
+        Mote: {
+            service: 'factory',
+            subservice: '/robots',
+            attributes: [
+                {
+                  "object_id": "bp0",
+                  "name": "barometric_pressure_0",
+                  "type": "hpa"
+                },
+                {
+                  "object_id": "di3",
+                  "name": "digital_in_3",
+                  "type": "Number"
+                },
+                {
+                  "object_id": "do4",
+                  "name": "digital_out_4",
+                  "type": "Number"
+                },  
+                {
+                  "object_id": "rh2",
+                  "name": "relative_humidity_2",
+                  "type": "Number"
+                }, 
+                {
+                  "object_id": "t1",
+                  "name": "temperature_1",
+                  "type": "Number"
+                }       
+            ]
+        }
+    }
+};
+
+module.exports = config;
+```
