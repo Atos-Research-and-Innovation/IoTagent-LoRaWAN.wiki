@@ -167,4 +167,4 @@ In this case, the IoTA will subscribe to any observation coming from the LoRaWAN
 
 ## Static configuration
 
-Finally, it is also possible to provide a static configuration for the IoTa. As it happens with the previous alternative, this approach is useful for groups of devices which report the same observations. Again, ** all the devices sharing the same _Type_ must be registered under the same Application Server.**
+Finally, it is also possible to provide a static configuration for the IoTa. As it happens with the previous alternative, this approach is useful for groups of devices which report the same observations. Again, **all the devices sharing the same _Type_ must be registered under the same Application Server.**
