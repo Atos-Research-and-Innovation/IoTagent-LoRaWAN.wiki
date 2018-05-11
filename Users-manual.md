@@ -14,6 +14,20 @@
     - Username: It is the Application ID.
     - Password (step 3)
 
+## LoRaServer.io
+1. Install/deploy LoRa Server project. Docker installation method is recommended: https://www.loraserver.io/install/docker/
+2. Follow the [Getting started](https://www.loraserver.io/use/getting-started/) page to register your network-server and to create a service-profile, gateway, device-profile, application. Finally, add your LoRaWAN devices.
+Register your network-server: https://www.loraserver.io/lora-app-server/use/network-servers/
+4. In order to use FIWARE IoT Agent for LoRaWAN protocol, you will need the following information:
+  - Application ID
+  - Application key
+  - Device EUI
+  - App EUI
+  - Application server information
+    - Host where MQTT broker is running.
+    - Username if it is defined.
+    - Password if it is defined.
+
 # API Walkthrough
 
 This section of the *Users Manual* provides examples of how to use the IoTA API to provision LoRaWAN devices using three different mechanisms.
